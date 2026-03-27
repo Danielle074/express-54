@@ -1,0 +1,194 @@
+/* Import Tailwind CSS v4 */
+@import 'tailwindcss';
+
+/* Configuration personnalisée de Tailwind */
+@theme {
+  /* Extension des couleurs */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  /* Polices Futura */
+  --font-futura-book: 'Futura PT Book', sans-serif;
+  --font-futura-light: 'Futura PT Light', sans-serif;
+  --font-futura-medium: 'Futura PT Medium', sans-serif;
+  --font-futura-demi: 'Futura PT Demi', sans-serif;
+  --font-futura-heavy: 'Futura PT Heavy', sans-serif;
+  --font-futura-bold: 'Futura PT Bold', sans-serif;
+  --font-futura-extrabold: 'Futura PT Extra Bold', sans-serif;
+
+  /* Animations */
+  --animate-slide-up: slideUp 0.6s ease-out;
+  --animate-shake: shake 0.5s ease;
+  --animate-fade-in: fadeIn 0.5s ease-out;
+
+  /* Keyframes */
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+      transform: translateX(-4px);
+    }
+    20%, 40%, 60%, 80% {
+      transform: translateX(4px);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Définition des polices Futura */
+@font-face {
+  font-family: 'Futura PT Book';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Futura PT Book'), url('./assets/fonts/FuturaCyrillicBook.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Futura PT Light';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Futura PT Light'), url('./assets/fonts/FuturaCyrillicLight.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Futura PT Medium';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Futura PT Medium'), url('./assets/fonts/FuturaCyrillicMedium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Futura PT Demi';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Futura PT Demi'), url('./assets/fonts/FuturaCyrillicDemi.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Futura PT Heavy';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Futura PT Heavy'), url('./assets/fonts/FuturaCyrillicHeavy.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Futura PT Bold';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Futura PT Bold'), url('./assets/fonts/FuturaCyrillicBold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Futura PT Extra Bold';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Futura PT Extra Bold'), url('./assets/fonts/FuturaCyrillicExtraBold.woff') format('woff');
+}
+
+/* Base layer */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    font-family: var(--font-futura-book);
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-futura-bold);
+  }
+}
+
+/* Components layer */
+@layer components {
+  /* Classes utilitaires pour les polices Futura */
+  .font-futura-book {
+    font-family: var(--font-futura-book);
+  }
+  
+  .font-futura-light {
+    font-family: var(--font-futura-light);
+  }
+  
+  .font-futura-medium {
+    font-family: var(--font-futura-medium);
+  }
+  
+  .font-futura-demi {
+    font-family: var(--font-futura-demi);
+  }
+  
+  .font-futura-heavy {
+    font-family: var(--font-futura-heavy);
+  }
+  
+  .font-futura-bold {
+    font-family: var(--font-futura-bold);
+  }
+  
+  .font-futura-extrabold {
+    font-family: var(--font-futura-extrabold);
+  }
+
+  /* Classes d'animation */
+  .animate-slide-up {
+    animation: var(--animate-slide-up);
+  }
+  
+  .animate-shake {
+    animation: var(--animate-shake);
+  }
+  
+  .animate-fade-in {
+    animation: var(--animate-fade-in);
+  }
+}
+
+/* Utilities layer */
+@layer utilities {
+  /* Classes personnalisées supplémentaires */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
